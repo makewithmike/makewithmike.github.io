@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handyman Renovate & Designer | Mike Smith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #fbbf24;
+            --gold-hover: #d97706;
+            --dark-bg: #111827;
+            --card-bg: #1f2937;
+            --text-light: #f3f4f6;
+            --text-gray: #9ca3af;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- Header & Hero --- */
+        .emergency-banner {
+            background: #ef4444;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        
+        .logo-container img {
+            max-width: 300px; /* Adjust size as needed */
+            height: auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .hero h1 span { color: var(--gold); }
+        
+        .slogan {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 5px;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #000;
+        }
+        .btn-gold:hover { background: var(--gold-hover); transform: translateY(-3px); }
+
+        .btn-outline {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+        .btn-outline:hover { background: var(--gold); color: #000; }
+
+        /* --- Expandable Services Section --- */
+        .section-container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--gold);
+        }
+
+        /* Accordion Style */
+        .accordion-item {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #2d3748;
+        }
+
+        .accordion-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon { font-size: 1.5rem; }
+        
+        .toggle-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        /* Hidden Content */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #252f3f;
+        }
+
+        .content-inner {
+            padding: 20px;
+            border-top: 1px solid #374151;
+        }
+
+        .content-inner ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .content-inner li {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .content-inner li::before {
+            content: "✓";
+            color: var(--gold);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .service-action-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: black;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Class added by JS to rotate arrow */
+        .accordion-item.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* --- Before/After Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        /* --- Contact Footer --- */
+        footer {
+            background: #000;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 2px solid var(--gold);
+        }
+        
+        .footer-info p { margin: 10px 0; font-size: 1.1rem; }
+        .gold-text { color: var(--gold); font-weight: bold; }
+
+        /* Floating Call Button Mobile */
+        .fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: black;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(251, 191, 36, 0.5);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="emergency-banner">
+        🚨 24/7 EMERGENCY SERVICES AVAILABLE 🚨
+    </div>
+
+    <header class="hero">
+        <div>
+            <div class="logo-container">
+                <img src="https://i.imgur.com/gJz8xHh.png" alt="Handyman Renovate & Designer Logo">
+            </div>
+            <p class="slogan">"Text or call anytime (Mike)"</p>
+            <div class="hero-btns">
+                <a href="tel:4079125729" class="btn btn-gold">Call: (407) 912-5729</a>
+                <a href="mailto:Floridahandymandesigner@gmail.com" class="btn btn-outline">Email Mike</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section-container" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <p style="text-align:center; margin-bottom:30px; color:#aaa;">Click any category below to see details.</p>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3><span class="icon">🚿</span> Kitchens & Bathrooms</h3>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>Complete renovation and design services to modernize your home.</p>
+                    <br>
+                    <ul>
+                        <li>Full Kitchen Remodels</li>
+                        <li>Bathroom Renovations</li>
+                        <li>Tile Backsplashes</li>
+                        <li>Custom Cabinets</li>
+                        <li>Cabinet Refacing</li>
+                        <li>Shower Enclosures</li>
+                        <li>Vanity Installation</li>
+                        <li>Countertops</li>
+                    </ul>
+                    <a href="mailto:Floridahandymandesigner@gmail.com?subject=Quote%20for%20Kitchen%20or%20Bath" class="service-action-btn">Request Quote for Kitchen/Bath</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3><span class="icon">🪵</span> Floors & Walls</h3>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>Professional installation and repair for all flooring types.</p>
+                    <br>
+                    <ul>
+                        <li>Luxury Vinyl Plank (LVP)</li>
+                        <li>Hardwood Installation</li>
+                        <li>Tile Flooring & Grout</li>
+                        <li>Laminate Flooring</li>
+                        <li>Baseboards & Molding</li>
+                        <li>Drywall Repair</li>
+                        <li>Interior Painting</li>
+                    </ul>
+                    <a href="mailto:Floridahandymandesigner@gmail.com?subject=Quote%20for%20Flooring" class="service-action-btn">Get Flooring Estimate</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3><span class="icon">🏠</span> Roofs & Exterior</h3>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>Protect your home from the Florida weather.</p>
+                    <br>
+                    <ul>
+                        <li>Roof Patching & Repair</li>
+                        <li>Gutter Installation</li>
+                        <li>Gutter Cleaning</li>
+                        <li>Siding Repair</li>
+                        <li>Pressure Washing</li>
+                        <li>Stucco Repair</li>
+                        <li>Soffit & Fascia</li>
+                    </ul>
+                    <a href="mailto:Floridahandymandesigner@gmail.com?subject=Quote%20for%20Exterior%20Work" class="service-action-btn">Ask About Exterior Work</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3><span class="icon">⚓</span> Docks, Decks & Signs</h3>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>Specialty outdoor construction and custom branding.</p>
+                    <br>
+                    <ul>
+                        <li>Custom Wood Decks</li>
+                        <li>Dock Building & Repair</li>
+                        <li>Boat Lifts</li>
+                        <li>Composite Decking</li>
+                        <li>Pergolas & Gazebos</li>
+                        <li>Custom Business Signs</li>
+                        <li>Hand-Painted Signage</li>
+                    </ul>
+                    <a href="mailto:Floridahandymandesigner@gmail.com?subject=Quote%20for%20Dock%20or%20Sign" class="service-action-btn">Inquire About Docks/Signs</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h3><span class="icon">🔨</span> General Handyman</h3>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="accordion-content">
+                <div class="content-inner">
+                    <p>No job is too small. We fix what others won't.</p>
+                    <br>
+                    <ul>
+                        <li>Furniture Assembly</li>
+                        <li>TV Mounting</li>
+                        <li>Door Installation</li>
+                        <li>Lock Replacement</li>
+                        <li>Ceiling Fans</li>
+                        <li>Smart Home Setup</li>
+                        <li>General Maintenance</li>
+                    </ul>
+                    <a href="mailto:Floridahandymandesigner@gmail.com?subject=Quote%20for%20Handyman%20Service" class="service-action-btn">Book Handyman Service</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="section-container" style="background: #1a1a1a; padding: 40px; border-radius: 15px;">
+        <h2 class="section-title" style="font-size: 2rem;">Before & After</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Kitchen Remodel">
+                <div class="gallery-label">KITCHEN REMODELS</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Deck Repair">
+                <div class="gallery-label">DECKS & OUTDOOR</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1584622050111-993a426fbf0a?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bathroom Tile">
+                <div class="gallery-label">TILE & BATH</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="color: white; margin-bottom: 20px;">HANDYMAN RENOVATE & DESIGNER</h2>
+        <div class="footer-info">
+            <p><span class="gold-text">Phone:</span> <a href="tel:4079125729">(407) 912-5729</a></p>
+            <p><span class="gold-text">Email:</span> <a href="mailto:Floridahandymandesigner@gmail.com">Floridahandymandesigner@gmail.com</a></p>
+            <p><span class="gold-text">Location:</span> 4997 Westwinds Dr, Orlando, FL 32819</p>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.8rem; color: #555;">&copy; 2026 Mike Smith. All Rights Reserved.</p>
+    </footer>
+
+    <a href="tel:4079125729" class="fab">
+        📞 Call Mike Now
+    </a>
+
+    <script>
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const content = item.querySelector('.accordion-content');
+            
+            // Check if it is currently active
+            const isActive = item.classList.contains('active');
+
+            // Close all other items
+            document.querySelectorAll('.accordion-item').forEach(acc => {
+                acc.classList.remove('active');
+                acc.querySelector('.accordion-content').style.maxHeight = null;
+            });
+
+            // If it wasn't active before, open it now
+            if (!isActive) {
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+    </script>
+
+</body>
+</html>
